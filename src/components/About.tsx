@@ -44,14 +44,14 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[var(--background)] px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-16"
+      className="relative w-full overflow-hidden bg-[var(--background)] px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-12 xl:px-16"
     >
       {/* Background Decoration */}
       <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[var(--primary)]/5 blur-[120px]" />
 
       <div className="pointer-events-none absolute -right-40 bottom-10 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-[120px]" />
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto w-full max-w-7xl">
         {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -61,7 +61,7 @@ export default function About() {
           className="mb-8 sm:mb-10 md:mb-12"
         >
           <span className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--primary)] sm:text-sm sm:tracking-[0.2em]">
-            <Sparkles size={16} />
+            <Sparkles size={16} className="shrink-0" />
             About Me
           </span>
 
@@ -74,25 +74,25 @@ export default function About() {
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="grid w-full grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6 xl:gap-8">
           {/* Introduction */}
           <motion.div
             initial={{ opacity: 0, x: -25 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex min-w-0 flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-xl shadow-black/5 sm:rounded-3xl sm:p-7 md:p-8 lg:p-10"
+            className="flex min-w-0 w-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-xl shadow-black/5 sm:rounded-3xl sm:p-7 md:p-8 lg:p-8 xl:p-10"
           >
             <div className="mb-6 sm:mb-7">
               <span className="mb-3 block text-sm font-medium text-[var(--muted)]">
                 Hello, I&apos;m
               </span>
 
-              <h3 className="mb-3 text-2xl font-bold leading-tight text-[var(--foreground)] sm:text-3xl">
+              <h3 className="mb-3 break-words text-2xl font-bold leading-tight text-[var(--foreground)] sm:text-3xl">
                 Mirza Roxana Sadia
               </h3>
 
-              <p className="text-sm font-semibold text-[var(--primary)] sm:text-base">
+              <p className="text-sm font-semibold leading-6 text-[var(--primary)] sm:text-base">
                 Computer Science & Engineering Student
               </p>
             </div>
@@ -131,7 +131,7 @@ export default function About() {
                   <Heart size={18} />
                 </div>
 
-                <p className="text-sm font-semibold leading-6 text-[var(--primary)]">
+                <p className="min-w-0 text-sm font-semibold leading-6 text-[var(--primary)]">
                   Learning with curiosity. Building with creativity.
                   Growing with every experience.
                 </p>
@@ -145,7 +145,7 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex min-w-0 flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-xl shadow-black/5 sm:rounded-3xl sm:p-7 md:p-8"
+            className="flex min-w-0 w-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-xl shadow-black/5 sm:rounded-3xl sm:p-7 md:p-8"
           >
             <div className="mb-6 flex items-center gap-3 border-b border-[var(--border)] pb-5 sm:mb-7 sm:gap-4 sm:pb-6">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-[var(--primary)] sm:h-12 sm:w-12">
@@ -177,14 +177,14 @@ export default function About() {
                       duration: 0.45,
                       delay: index * 0.1,
                     }}
-                    className="flex gap-3 border-b border-[var(--border)] py-4 first:pt-0 last:border-b-0 last:pb-0 sm:gap-4 sm:py-5"
+                    className="flex min-w-0 gap-3 border-b border-[var(--border)] py-4 first:pt-0 last:border-b-0 last:pb-0 sm:gap-4 sm:py-5"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--secondary)] text-[var(--primary)]">
                       <Icon size={20} />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <h4 className="mb-1 text-sm font-bold text-[var(--foreground)] sm:text-base">
+                      <h4 className="mb-1 break-words text-sm font-bold text-[var(--foreground)] sm:text-base">
                         {item.title}
                       </h4>
 

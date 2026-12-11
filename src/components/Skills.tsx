@@ -205,9 +205,9 @@ function SkillRow({ skill }: { skill: Skill }) {
   const SecondIcon = skill.secondIcon;
 
   return (
-    <div className="border-b border-[var(--border)]/70 py-3 last:border-0 sm:py-3.5">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2.5">
+    <div className="min-w-0 border-b border-[var(--border)]/70 py-3 last:border-0 sm:py-3.5">
+      <div className="mb-2 flex min-w-0 items-center justify-between gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center gap-0.5 rounded-lg bg-[var(--secondary)] text-[var(--primary)]">
             <SkillIcon size={16} />
 
@@ -224,8 +224,8 @@ function SkillRow({ skill }: { skill: Skill }) {
         </span>
       </div>
 
-      <div className="ml-10">
-        <div className="h-1.5 overflow-hidden rounded-full bg-[var(--secondary)]">
+      <div className="ml-10 min-w-0">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--secondary)]">
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: `${skill.level}%` }}
@@ -235,7 +235,7 @@ function SkillRow({ skill }: { skill: Skill }) {
           />
         </div>
 
-        <p className="mt-1.5 text-[11px] leading-4 text-[var(--muted)] sm:text-xs">
+        <p className="mt-1.5 break-words text-[11px] leading-4 text-[var(--muted)] sm:text-xs">
           {skill.description}
         </p>
       </div>
@@ -247,24 +247,24 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden bg-[var(--background)] px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-16"
+      className="relative w-full overflow-hidden bg-[var(--background)] px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-24 lg:px-12 xl:px-16"
     >
       {/* Background Decoration */}
       <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[var(--primary)]/5 blur-[120px]" />
 
       <div className="pointer-events-none absolute -right-40 bottom-10 h-80 w-80 rounded-full bg-[var(--accent)]/5 blur-[120px]" />
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto w-full max-w-7xl">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mx-auto mb-8 max-w-3xl text-center sm:mb-10 md:mb-12"
+          className="mx-auto mb-8 w-full max-w-3xl text-center sm:mb-10 md:mb-12"
         >
           <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--primary)]/25 bg-[var(--primary)]/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[var(--primary)] sm:px-4">
-            <Sparkles size={14} />
+            <Sparkles size={14} className="shrink-0" />
             Technical Profile
           </span>
 
@@ -275,7 +275,7 @@ export default function Skills() {
         </motion.div>
 
         {/* Skill Category Cards */}
-        <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 md:grid-cols-2">
+        <div className="grid w-full grid-cols-1 items-stretch gap-5 sm:gap-6 md:grid-cols-2">
           {categories.map((category, index) => {
             const CategoryIcon = category.icon;
 
@@ -289,7 +289,7 @@ export default function Skills() {
                   duration: 0.5,
                   delay: (index % 2) * 0.1,
                 }}
-                className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-xl shadow-black/5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primary)]/40 sm:rounded-3xl sm:p-6"
+                className="group relative flex min-w-0 w-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-xl shadow-black/5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primary)]/40 sm:rounded-3xl sm:p-6"
               >
                 {/* Card Decoration */}
                 <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[var(--primary)]/5 blur-3xl" />
@@ -297,7 +297,7 @@ export default function Skills() {
                 {/* Header */}
                 <div className="relative mb-3 shrink-0 border-b border-[var(--border)] pb-3">
                   <div className="mb-3 flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--primary)]/25 bg-[var(--primary)]/10 text-[var(--primary)]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--primary)]/25 bg-[var(--primary)]/10 text-[var(--primary)]">
                       <CategoryIcon size={21} />
                     </div>
 
@@ -306,17 +306,17 @@ export default function Skills() {
                     </span>
                   </div>
 
-                  <h3 className="mb-1.5 text-lg font-bold leading-snug text-[var(--foreground)] sm:text-xl">
+                  <h3 className="mb-1.5 break-words text-lg font-bold leading-snug text-[var(--foreground)] sm:text-xl">
                     {category.title}
                   </h3>
 
-                  <p className="text-xs font-semibold leading-5 text-[var(--primary)] sm:text-sm">
+                  <p className="break-words text-xs font-semibold leading-5 text-[var(--primary)] sm:text-sm">
                     {category.subtitle}
                   </p>
                 </div>
 
                 {/* Skills List */}
-                <div className="relative flex flex-1 flex-col">
+                <div className="relative flex min-w-0 flex-1 flex-col">
                   {category.skills.map((skill) => (
                     <SkillRow key={skill.name} skill={skill} />
                   ))}
@@ -332,9 +332,9 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="relative mt-6 overflow-hidden rounded-2xl border border-[var(--primary)]/25 bg-[var(--surface)] p-5 sm:mt-7 sm:rounded-3xl sm:p-6"
+          className="relative mt-6 w-full overflow-hidden rounded-2xl border border-[var(--primary)]/25 bg-[var(--surface)] p-5 sm:mt-7 sm:rounded-3xl sm:p-6"
         >
-          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="relative flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-[var(--primary)]">
               <Lightbulb size={23} />
             </div>
@@ -344,7 +344,7 @@ export default function Skills() {
                 Current Learning Focus
               </span>
 
-              <h3 className="mb-1.5 text-lg font-bold leading-snug text-[var(--foreground)] sm:text-xl">
+              <h3 className="mb-1.5 break-words text-lg font-bold leading-snug text-[var(--foreground)] sm:text-xl">
                 Growing Towards Full-Stack Development
               </h3>
 

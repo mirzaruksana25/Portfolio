@@ -21,16 +21,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("portfolio-theme");
+    try {
+      const savedTheme = localStorage.getItem("portfolio-theme");
 
-    if (savedTheme === "light" || savedTheme === "dark") {
-      setTheme(savedTheme);
+      if (savedTheme === "light" || savedTheme === "dark") {
+        setTheme(savedTheme);
+      }
+    } catch {
+      // Continue with the default dark theme if storage is unavailable.
     }
   }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("portfolio-theme", theme);
+
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // Theme still works even if it cannot be saved.
+    }
   }, [theme]);
 
   const toggleTheme = () => {

@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Menu,
-  Moon,
-  Sun,
-  X,
-} from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { useTheme } from "@/components/ThemeProvider";
 
@@ -67,7 +62,6 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Lock background scrolling while mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
 
@@ -76,7 +70,6 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  // Close menu with Escape key
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -104,7 +97,7 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 lg:px-8">
       <nav
-        className="mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 backdrop-blur-xl transition-all duration-300 sm:gap-3 sm:px-5 sm:py-3"
+        className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 backdrop-blur-xl transition-all duration-300 sm:gap-3 sm:px-5 sm:py-3"
         style={{
           backgroundColor: navBackground,
           borderColor: "var(--navbar-border)",
@@ -144,7 +137,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 lg:flex xl:gap-1.5">
           {navLinks.map((link) => {
             const sectionId = link.href.slice(1);
             const isActive = activeSection === sectionId;
@@ -153,7 +146,7 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className="whitespace-nowrap rounded-lg px-2 py-2 text-xs font-medium transition-all duration-200 xl:px-2.5 2xl:px-3 2xl:text-sm"
+                className="whitespace-nowrap rounded-lg px-2 py-2 text-xs font-medium transition-all duration-200 2xl:px-2.5 2xl:text-sm"
                 style={{
                   backgroundColor: isActive
                     ? "var(--primary)"
@@ -164,14 +157,12 @@ export default function Navbar() {
                 }}
                 onMouseEnter={(event) => {
                   if (!isActive) {
-                    event.currentTarget.style.color =
-                      "var(--primary)";
+                    event.currentTarget.style.color = "var(--primary)";
                   }
                 }}
                 onMouseLeave={(event) => {
                   if (!isActive) {
-                    event.currentTarget.style.color =
-                      "var(--muted)";
+                    event.currentTarget.style.color = "var(--muted)";
                   }
                 }}
               >
@@ -181,7 +172,7 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Desktop Theme Toggle and GitHub */}
+        {/* Desktop Theme and GitHub */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <button
             type="button"
@@ -215,14 +206,12 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile and Tablet Menu Button */}
+        {/* Mobile and Tablet Hamburger */}
         <button
           type="button"
           onClick={() => setMenuOpen((previous) => !previous)}
           aria-label={
-            menuOpen
-              ? "Close navigation menu"
-              : "Open navigation menu"
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
           }
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
@@ -276,7 +265,7 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Mobile Actions */}
+          {/* Mobile and Tablet Actions */}
           <div
             className="mt-3 flex items-center gap-3 border-t pt-3"
             style={{ borderColor: "var(--border)" }}

@@ -9,6 +9,7 @@ import {
   CalendarDays,
   Award,
   ArrowUpRight,
+  CheckCircle2,
 } from "lucide-react";
 
 const educationData = [
@@ -23,7 +24,6 @@ const educationData = [
     description:
       "Currently pursuing a Bachelor's degree in Computer Science & Engineering. My university studies are helping me strengthen my understanding of programming, data structures, algorithms, databases, and software development while building a foundation for my future in technology.",
     icon: GraduationCap,
-    current: true,
   },
   {
     level: "02",
@@ -38,7 +38,6 @@ const educationData = [
     description:
       "Completed my Higher Secondary Certificate in 2022 with a GPA of 4.83 out of 5.00. This stage of my education provided an important academic foundation and prepared me for further studies.",
     icon: BookOpen,
-    current: false,
   },
   {
     level: "03",
@@ -53,37 +52,47 @@ const educationData = [
     description:
       "Completed my Secondary School Certificate in 2020, achieving a GPA of 4.59 out of 5.00. This was an important part of my academic journey and the starting point of my higher education.",
     icon: School,
-    current: false,
   },
 ];
 
 export default function Education() {
+  const university = educationData[0];
+  const previousEducation = educationData.slice(1);
+
+  const UniversityIcon = university.icon;
+
   return (
     <section
       id="education"
-      className="relative overflow-hidden bg-[var(--background)] py-16 transition-colors duration-300 sm:py-20 md:py-24 lg:py-28"
+      className="relative w-full overflow-hidden bg-[var(--background)] py-16 transition-colors duration-300 sm:py-20 md:py-24 lg:py-28"
     >
-      {/* Background Decoration */}
+      {/* Background Decorations */}
       <div
         className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full blur-[120px]"
-        style={{ backgroundColor: "var(--primary)", opacity: 0.07 }}
+        style={{
+          backgroundColor: "var(--primary)",
+          opacity: 0.07,
+        }}
       />
 
       <div
         className="pointer-events-none absolute -bottom-20 right-0 h-80 w-80 rounded-full blur-[120px]"
-        style={{ backgroundColor: "var(--gold)", opacity: 0.07 }}
+        style={{
+          backgroundColor: "var(--gold)",
+          opacity: 0.07,
+        }}
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 md:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8 lg:px-10">
         {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-10 sm:mb-12 md:mb-16"
+          className="mb-12 sm:mb-14 md:mb-16"
         >
-          <div className="mb-4 flex items-center justify-center gap-3 md:mb-5 md:justify-start">
+          <div className="mb-4 flex items-center justify-center gap-3 md:justify-start">
             <span
               className="h-px w-8 sm:w-10"
               style={{ backgroundColor: "var(--primary)" }}
@@ -123,226 +132,393 @@ export default function Education() {
           </div>
         </motion.div>
 
-        {/* Education Timeline */}
-        <div className="relative mx-auto max-w-5xl">
-          {/* Timeline Line */}
+        {/* Featured University Education */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="relative mb-14 sm:mb-16"
+        >
           <div
-            className="absolute bottom-12 left-[27px] top-10 hidden w-px md:block"
+            className="group relative overflow-hidden rounded-3xl border transition-all duration-300 hover:-translate-y-1"
             style={{
-              background:
-                "linear-gradient(to bottom, var(--primary), var(--border), transparent)",
+              borderColor: "var(--border)",
+              backgroundColor: "var(--surface)",
+              boxShadow: "0 12px 40px var(--shadow)",
             }}
-          />
+          >
+            {/* Top Accent */}
+            <div
+              className="h-1.5 w-full"
+              style={{
+                background:
+                  "linear-gradient(to right, var(--primary), var(--gold))",
+              }}
+            />
 
-          <div className="space-y-6 sm:space-y-8">
-            {educationData.map((education, index) => {
-              const Icon = education.icon;
+            {/* Background Decoration */}
+            <div
+              className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full blur-3xl"
+              style={{
+                backgroundColor: "var(--primary)",
+                opacity: 0.07,
+              }}
+            />
 
-              return (
-                <motion.div
-                  key={education.level}
-                  initial={{ opacity: 0, x: 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.6,
-                    delay: index * 0.15,
+            <div className="relative grid gap-8 p-5 sm:p-8 md:grid-cols-[0.85fr_2fr] md:items-center md:gap-12 md:p-10 lg:p-12">
+              {/* University Identity */}
+              <div className="flex flex-col items-start">
+                <span
+                  className="mb-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider sm:text-xs"
+                  style={{
+                    borderColor: "var(--border)",
+                    backgroundColor: "var(--secondary)",
+                    color: "var(--primary)",
                   }}
-                  className="relative min-w-0 md:pl-20"
                 >
-                  {/* Timeline Marker */}
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: "var(--primary)" }}
+                  />
+                  Current Education
+                </span>
+
+                <div
+                  className="flex h-20 w-20 items-center justify-center rounded-2xl border sm:h-24 sm:w-24"
+                  style={{
+                    backgroundColor: "var(--secondary)",
+                    borderColor: "var(--border)",
+                    color: "var(--primary)",
+                  }}
+                >
+                  <UniversityIcon size={43} strokeWidth={1.5} />
+                </div>
+
+                <p
+                  className="mt-6 text-xs font-bold uppercase tracking-[0.2em]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Academic Level 01
+                </p>
+
+                <div
+                  className="mt-3 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold"
+                  style={{
+                    backgroundColor: "rgba(101, 195, 176, 0.14)",
+                    color: "var(--primary)",
+                  }}
+                >
+                  <CheckCircle2 size={14} />
+                  {university.status}
+                </div>
+              </div>
+
+              {/* University Details */}
+              <div className="min-w-0">
+                <h3 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl md:text-4xl">
+                  <span className="text-[var(--foreground)]">
+                    Bachelor of{" "}
+                  </span>
+                  <span className="bg-gradient-to-r from-[#c4b5fd] to-[#8b5cf6] bg-clip-text text-transparent">
+                    Science in Engineering
+                  </span>
+                </h3>
+
+                <p
+                  className="mt-3 text-base font-semibold sm:text-lg"
+                  style={{ color: "var(--primary)" }}
+                >
+                  {university.subject}
+                </p>
+
+                <div
+                  className="my-6 h-px w-full"
+                  style={{ backgroundColor: "var(--border)" }}
+                />
+
+                <div className="flex min-w-0 items-start gap-3">
                   <div
-                    className="absolute left-0 top-8 z-10 hidden h-14 w-14 items-center justify-center rounded-2xl border shadow-lg md:flex"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
                     style={{
-                      borderColor: "var(--border)",
-                      backgroundColor: "var(--surface)",
+                      backgroundColor: "var(--secondary)",
                       color: "var(--primary)",
-                      boxShadow: "0 8px 25px var(--shadow)",
                     }}
                   >
-                    <Icon size={25} />
+                    <UniversityIcon size={21} />
                   </div>
 
-                  {/* Education Card */}
-                  <div
-                    className="group relative overflow-hidden rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 sm:rounded-3xl sm:p-6 md:p-8"
-                    style={{
-                      borderColor: "var(--border)",
-                      backgroundColor: "var(--surface)",
-                      boxShadow: "0 8px 30px var(--shadow)",
-                    }}
-                  >
-                    {/* Top Accent */}
-                    <div
-                      className="absolute left-0 top-0 h-1 w-full opacity-90"
-                      style={{
-                        background:
-                          "linear-gradient(to right, var(--primary), var(--gold))",
-                      }}
-                    />
-
-                    <div className="flex min-w-0 flex-col gap-5 sm:gap-6 lg:flex-row lg:items-start lg:justify-between">
-                      {/* Main Information */}
-                      <div className="min-w-0 flex-1">
-                        {/* Number and Status */}
-                        <div className="mb-4 flex flex-wrap items-center gap-3 sm:mb-5">
-                          <span
-                            className="text-sm font-extrabold tracking-widest"
-                            style={{ color: "var(--primary)" }}
-                          >
-                            {education.level}
-                          </span>
-
-                          <span
-                            className="h-1 w-1 rounded-full"
-                            style={{ backgroundColor: "var(--muted)" }}
-                          />
-
-                          <span
-                            className="rounded-full px-3 py-1 text-xs font-semibold"
-                            style={{
-                              backgroundColor: education.current
-                                ? "rgba(101, 195, 176, 0.14)"
-                                : "var(--secondary)",
-                              color: education.current
-                                ? "var(--primary)"
-                                : "var(--muted)",
-                            }}
-                          >
-                            {education.status}
-                          </span>
-                        </div>
-
-                        {/* Degree */}
-                        <h3
-                          className="text-lg font-bold leading-snug transition-colors sm:text-xl md:text-2xl"
-                          style={{ color: "var(--foreground)" }}
-                        >
-                          {education.degree}
-                        </h3>
-
-                        <p
-                          className="mt-1 text-sm font-semibold sm:text-base"
-                          style={{ color: "var(--primary)" }}
-                        >
-                          {education.subject}
-                        </p>
-
-                        {/* Institution */}
-                        <div className="mt-4 flex min-w-0 items-start gap-3 sm:mt-5">
-                          <div
-                            className="mt-0.5 shrink-0 rounded-lg p-2"
-                            style={{
-                              backgroundColor: "var(--secondary)",
-                              color: "var(--primary)",
-                            }}
-                          >
-                            <Icon size={18} />
-                          </div>
-
-                          <div className="min-w-0 flex-1">
-                            <p
-                              className="break-words text-sm font-semibold sm:text-base"
-                              style={{ color: "var(--foreground)" }}
-                            >
-                              {education.institution}
-                            </p>
-
-                            <div
-                              className="mt-2 flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-5"
-                              style={{ color: "var(--muted)" }}
-                            >
-                              <span className="flex min-w-0 items-start gap-1.5">
-                                <MapPin
-                                  size={14}
-                                  className="mt-1 shrink-0"
-                                />
-                                <span className="break-words">
-                                  {education.location}
-                                </span>
-                              </span>
-
-                              <span className="flex items-center gap-1.5">
-                                <CalendarDays
-                                  size={14}
-                                  className="shrink-0"
-                                />
-                                {education.duration}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Description */}
-                        <p
-                          className="mt-5 max-w-2xl text-sm leading-7 sm:mt-6"
-                          style={{ color: "var(--muted)" }}
-                        >
-                          {education.description}
-                        </p>
-                      </div>
-
-                      {/* Result */}
-                      {education.result && (
-                        <div
-                          className="flex w-full items-center gap-3 rounded-2xl border p-3.5 sm:p-4 lg:w-auto lg:min-w-[135px] lg:flex-col lg:justify-center"
-                          style={{
-                            borderColor: "var(--border)",
-                            backgroundColor: "var(--secondary)",
-                          }}
-                        >
-                          <div
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                            style={{
-                              backgroundColor: "var(--surface)",
-                              color: "var(--gold)",
-                            }}
-                          >
-                            <Award size={22} />
-                          </div>
-
-                          <div className="lg:text-center">
-                            <p
-                              className="text-2xl font-extrabold"
-                              style={{ color: "var(--gold)" }}
-                            >
-                              {education.result}
-                            </p>
-
-                            <p
-                              className="mt-1 text-xs"
-                              style={{ color: "var(--muted)" }}
-                            >
-                              {education.resultLabel}
-                            </p>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Bottom Label */}
-                    <div
-                      className="mt-5 flex items-center justify-between border-t pt-4 sm:mt-6"
-                      style={{ borderColor: "var(--border)" }}
+                  <div className="min-w-0">
+                    <p
+                      className="break-words text-base font-bold sm:text-lg"
+                      style={{ color: "var(--foreground)" }}
                     >
-                      <span
-                        className="text-[10px] font-medium uppercase tracking-wider sm:text-xs"
-                        style={{ color: "var(--muted)" }}
-                      >
-                        Academic Milestone
+                      {university.institution}
+                    </p>
+
+                    <div
+                      className="mt-2 flex flex-col gap-2 text-xs sm:flex-row sm:flex-wrap sm:gap-x-6 sm:text-sm"
+                      style={{ color: "var(--muted)" }}
+                    >
+                      <span className="flex items-start gap-2">
+                        <MapPin size={15} className="mt-0.5 shrink-0" />
+                        {university.location}
                       </span>
 
-                      <ArrowUpRight
-                        size={18}
-                        className="shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                        style={{ color: "var(--primary)" }}
-                      />
+                      <span className="flex items-center gap-2">
+                        <CalendarDays size={15} className="shrink-0" />
+                        {university.duration}
+                      </span>
                     </div>
                   </div>
-                </motion.div>
-              );
-            })}
+                </div>
+
+                <p
+                  className="mt-6 text-sm leading-7 sm:text-base sm:leading-8"
+                  style={{ color: "var(--muted)" }}
+                >
+                  {university.description}
+                </p>
+              </div>
+            </div>
           </div>
+        </motion.div>
+
+        {/* Previous Education Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-7 sm:mb-9"
+        >
+          <div className="flex items-center gap-3">
+            <div
+              className="flex h-10 w-10 items-center justify-center rounded-xl"
+              style={{
+                backgroundColor: "var(--secondary)",
+                color: "var(--primary)",
+              }}
+            >
+              <BookOpen size={20} />
+            </div>
+
+            <div>
+              <h3
+                className="text-xl font-bold sm:text-2xl"
+                style={{ color: "var(--foreground)" }}
+              >
+                Previous Education
+              </h3>
+
+              <p
+                className="mt-1 text-xs sm:text-sm"
+                style={{ color: "var(--muted)" }}
+              >
+                My completed academic qualifications
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* HSC and SSC Cards */}
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
+          {previousEducation.map((education, index) => {
+            const Icon = education.icon;
+
+            return (
+              <motion.div
+                key={education.level}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.15,
+                }}
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 sm:rounded-3xl"
+                style={{
+                  borderColor: "var(--border)",
+                  backgroundColor: "var(--surface)",
+                  boxShadow: "0 8px 30px var(--shadow)",
+                }}
+              >
+                {/* Card Accent */}
+                <div
+                  className="h-1 w-full"
+                  style={{
+                    background:
+                      "linear-gradient(to right, var(--primary), var(--gold))",
+                  }}
+                />
+
+                <div className="flex flex-1 flex-col p-5 sm:p-7">
+                  {/* Card Header */}
+                  <div className="mb-6 flex items-start justify-between gap-3">
+                    <div
+                      className="flex h-12 w-12 items-center justify-center rounded-xl sm:h-14 sm:w-14"
+                      style={{
+                        backgroundColor: "var(--secondary)",
+                        color: "var(--primary)",
+                      }}
+                    >
+                      <Icon size={25} />
+                    </div>
+
+                    <span
+                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold sm:text-xs"
+                      style={{
+                        backgroundColor: "var(--secondary)",
+                        color: "var(--muted)",
+                      }}
+                    >
+                      <CheckCircle2 size={13} />
+                      {education.status}
+                    </span>
+                  </div>
+
+                  {/* Academic Level and GPA */}
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <span
+                      className="text-xs font-bold uppercase tracking-[0.18em]"
+                      style={{ color: "var(--primary)" }}
+                    >
+                      Academic Level {education.level}
+                    </span>
+
+                    {education.result && (
+                      <div
+                        className="flex shrink-0 items-center gap-3 rounded-xl border px-3 py-2"
+                        style={{
+                          borderColor: "rgba(139, 92, 246, 0.25)",
+                          backgroundColor: "rgba(139, 92, 246, 0.08)",
+                        }}
+                      >
+                        <div
+                          className="flex h-9 w-9 items-center justify-center rounded-lg"
+                          style={{
+                            backgroundColor: "rgba(139, 92, 246, 0.14)",
+                            color: "#a78bfa",
+                          }}
+                        >
+                          <Award size={19} />
+                        </div>
+
+                        <div>
+                          <p
+                            className="text-lg font-extrabold leading-none"
+                            style={{ color: "var(--foreground)" }}
+                          >
+                            {education.result}
+                            <span className="ml-1 text-xs font-medium text-[#a78bfa]">
+                              / 5.00
+                            </span>
+                          </p>
+
+                          <p
+                            className="mt-1 text-[10px] font-bold uppercase tracking-wider"
+                            style={{ color: "var(--muted)" }}
+                          >
+                            GPA Result
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Degree */}
+                  <h4
+                    className="text-xl font-bold leading-snug sm:text-2xl"
+                    style={{ color: "var(--foreground)" }}
+                  >
+                    {education.degree}
+                  </h4>
+
+                  <p
+                    className="mt-2 text-sm font-semibold"
+                    style={{ color: "var(--primary)" }}
+                  >
+                    {education.subject}
+                  </p>
+
+                  {/* Divider */}
+                  <div
+                    className="my-5 h-px w-full"
+                    style={{ backgroundColor: "var(--border)" }}
+                  />
+
+                  {/* Institution */}
+                  <div className="flex min-w-0 items-start gap-3">
+                    <MapPin
+                      size={17}
+                      className="mt-0.5 shrink-0"
+                      style={{ color: "var(--primary)" }}
+                    />
+
+                    <div className="min-w-0">
+                      <p
+                        className="break-words text-sm font-bold sm:text-base"
+                        style={{ color: "var(--foreground)" }}
+                      >
+                        {education.institution}
+                      </p>
+
+                      <p
+                        className="mt-1 break-words text-xs sm:text-sm"
+                        style={{ color: "var(--muted)" }}
+                      >
+                        {education.location}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Duration and GPA Label */}
+                  <div
+                    className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    <span className="flex items-center gap-2">
+                      <CalendarDays size={16} />
+                      {education.duration}
+                    </span>
+
+                    {education.resultLabel && (
+                      <span className="text-xs">
+                        {education.resultLabel}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Description */}
+                  <p
+                    className="mt-5 flex-1 text-sm leading-7"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    {education.description}
+                  </p>
+
+                  {/* Card Footer */}
+                  <div
+                    className="mt-6 flex items-center justify-between border-t pt-4"
+                    style={{ borderColor: "var(--border)" }}
+                  >
+                    <span
+                      className="text-[10px] font-semibold uppercase tracking-[0.15em] sm:text-xs"
+                      style={{ color: "var(--muted)" }}
+                    >
+                      Successfully Completed
+                    </span>
+
+                    <ArrowUpRight
+                      size={19}
+                      className="shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                      style={{ color: "var(--primary)" }}
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

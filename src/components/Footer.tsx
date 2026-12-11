@@ -3,10 +3,11 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 
 export default function Footer() {
   const currentYear = 2026;
+  
 
   return (
     <footer
-      className="border-t px-4 py-7 sm:px-6 sm:py-8 md:px-10 lg:px-16"
+      className="w-full border-t px-4 py-7 sm:px-6 sm:py-8 md:px-10 lg:px-16"
       style={{
         backgroundColor: "var(--background)",
         borderColor: "var(--border)",

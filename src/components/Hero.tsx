@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 
-const nameFirstLine = "Mirza Ruksana";
+const nameFirstLine = "Mirza Roxana";
 const nameSecondLine = "Sadia";
 
 const letterVariants = {
@@ -29,7 +29,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-14 pt-28 transition-colors duration-300 sm:px-6 sm:pb-20 sm:pt-32 md:px-10 lg:px-12 lg:pt-36"
+      className="relative flex min-h-screen w-full items-center overflow-hidden px-4 pb-12 pt-28 transition-colors duration-300 sm:px-6 sm:pb-16 sm:pt-32 md:px-10 md:pb-20 lg:px-12 lg:pt-36"
       style={{
         backgroundColor: "var(--background)",
         color: "var(--foreground)",
@@ -37,15 +37,15 @@ export default function Hero() {
     >
       {/* Background Decoration */}
       <div
-        className="pointer-events-none absolute right-0 top-32 h-60 w-60 rounded-full blur-[100px] sm:h-80 sm:w-80 sm:blur-[120px]"
+        className="pointer-events-none absolute right-0 top-32 h-48 w-48 rounded-full blur-[90px] sm:h-80 sm:w-80 sm:blur-[120px]"
         style={{
           backgroundColor: "var(--primary)",
           opacity: 0.08,
         }}
       />
 
-      <div className="container relative mx-auto">
-        <div className="grid items-center gap-12 md:gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-16">
+      <div className="container relative mx-auto w-full">
+        <div className="grid w-full grid-cols-1 items-center gap-12 md:gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 xl:gap-16">
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -25 }}
@@ -75,8 +75,8 @@ export default function Hero() {
 
             {/* Animated Name */}
             <motion.h1
-              aria-label="Mirza Ruksana Sadia"
-              className="max-w-full text-[clamp(2.25rem,7.5vw,4.875rem)] font-semibold leading-[1.15] tracking-tight"
+              aria-label="Mirza Roxana Sadia"
+              className="max-w-full text-[clamp(2rem,7.5vw,4.875rem)] font-semibold leading-[1.15] tracking-tight"
               style={{ color: "var(--foreground)" }}
               initial="hidden"
               animate="visible"
@@ -88,7 +88,10 @@ export default function Hero() {
                 },
               }}
             >
-              <span className="block whitespace-nowrap" aria-hidden="true">
+              <span
+                className="block whitespace-normal break-words"
+                aria-hidden="true"
+              >
                 {nameFirstLine.split("").map((letter, index) => (
                   <motion.span
                     key={`${letter}-${index}`}
@@ -135,13 +138,13 @@ export default function Hero() {
             {/* Professional Role Structure */}
             <div className="mt-6 sm:mt-8">
               <div
-                className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 sm:px-5 sm:py-3"
+                className="inline-flex max-w-full items-center gap-2 rounded-lg px-4 py-2.5 sm:px-5 sm:py-3"
                 style={{
                   backgroundColor: "var(--primary)",
                   color: "var(--background)",
                 }}
               >
-                <Code2 size={18} />
+                <Code2 size={18} className="shrink-0" />
 
                 <span className="text-sm font-semibold sm:text-base">
                   Frontend Developer
@@ -155,6 +158,7 @@ export default function Hero() {
                 <span className="inline-flex items-center gap-2">
                   <BookOpen
                     size={16}
+                    className="shrink-0"
                     style={{ color: "var(--primary)" }}
                   />
                   CSE Student
@@ -168,6 +172,7 @@ export default function Hero() {
                 <span className="inline-flex items-center gap-2">
                   <Code2
                     size={16}
+                    className="shrink-0"
                     style={{ color: "var(--primary)" }}
                   />
                   Exploring Backend Development
@@ -271,7 +276,7 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.2 }}
-            className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] md:max-w-[390px] lg:ml-auto"
+            className="relative mx-auto w-full max-w-[300px] sm:max-w-[360px] md:max-w-[390px] lg:ml-auto"
           >
             <div
               className="absolute -inset-2 rounded-[1.7rem] border sm:-inset-3 sm:rounded-[2rem]"
@@ -290,7 +295,7 @@ export default function Hero() {
               }}
             >
               {/* Profile Image */}
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1rem] sm:rounded-[1.2rem]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1rem] sm:rounded-[1.2rem]">
                 <Image
                   src="/assets/Picture/profile.jpg"
                   alt="Mirza Ruksana Sadia"
@@ -313,7 +318,7 @@ export default function Hero() {
                   <GraduationCap size={22} />
                 </div>
 
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p
                     className="text-xs font-semibold leading-5 sm:text-sm"
                     style={{ color: "var(--foreground)" }}
